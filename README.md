@@ -5,7 +5,7 @@ Choose explicit Cache-Control directives in Laravel Rust handlers. The default p
 ## Install
 
 ```sh
-cargo add laravel-cache-control --git https://github.com/byteminus/laravel-cache-control --tag v0.1.0
+cargo add laravel-cache-control --git https://github.com/byteminus/laravel-cache-control --tag v1.0.0
 ```
 
 ## Laravel Rust handler
@@ -42,3 +42,6 @@ The manual Laravel header example uses direct formatting. The response guards ru
 Run `cargo test --all-targets` to validate the rendered directives and tested response behavior.
 
 MIT licensed. An independent Byteminus package.
+
+
+See the package documentation for Laravel Rust integration. This release documents compatibility with the Laravel Rust 0.2 API.

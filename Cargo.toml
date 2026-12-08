@@ -1,6 +1,6 @@
 [package]
 name = "laravel-cache-control"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 description = "Typed, conservative response cache policies for Laravel Rust"
 license = "MIT"
