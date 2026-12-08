@@ -1,0 +1,10 @@
+[package]
+name = "laravel-cache-control"
+version = "0.1.0"
+edition = "2021"
+description = "Typed, conservative response cache policies for Laravel Rust"
+license = "MIT"
+repository = "https://github.com/byteminus/laravel-cache-control"
+
+[dependencies]
+http = "1"
