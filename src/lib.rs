@@ -30,13 +30,12 @@ impl CachePolicy {
     /// Any response other than 200 OK, or any response carrying Set-Cookie,
     /// receives `no-store` regardless of the requested policy.
     pub fn apply<B>(self, response: &mut Response<B>) {
-        let effective = if response.status() != StatusCode::OK
-            || response.headers().contains_key(SET_COOKIE)
-        {
-            Self::NoStore
-        } else {
-            self
-        };
+        let effective =
+            if response.status() != StatusCode::OK || response.headers().contains_key(SET_COOKIE) {
+                Self::NoStore
+            } else {
+                self
+            };
         let value = HeaderValue::from_str(&effective.to_string())
             .expect("cache directives contain only fixed ASCII strings and integers");
         response.headers_mut().insert(CACHE_CONTROL, value);
@@ -65,7 +64,10 @@ mod tests {
     #[test]
     fn renders_exact_directives_and_all_supported_age_values() {
         assert_eq!(CachePolicy::default().to_string(), "no-store");
-        assert_eq!(CachePolicy::RevalidatePrivate.to_string(), "private, no-cache");
+        assert_eq!(
+            CachePolicy::RevalidatePrivate.to_string(),
+            "private, no-cache"
+        );
         assert_eq!(
             CachePolicy::PrivateFor(ttl(1)).to_string(),
             "private, max-age=1, must-revalidate",
